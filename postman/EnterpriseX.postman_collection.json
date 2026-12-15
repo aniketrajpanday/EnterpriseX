@@ -1,0 +1,15 @@
+{
+  "info": {"name":"EnterpriseX API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:4000"}],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/health"}},
+    {"name":"Demo login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"role\":\"ERP_ADMIN\"}"},"url":"{{baseUrl}}/api/auth/demo"}},
+    {"name":"Dashboard","request":{"method":"GET","url":"{{baseUrl}}/api/dashboard"}},
+    {"name":"Products","request":{"method":"GET","url":"{{baseUrl}}/api/products"}},
+    {"name":"Vendors","request":{"method":"GET","url":"{{baseUrl}}/api/vendors"}},
+    {"name":"Purchase orders","request":{"method":"GET","url":"{{baseUrl}}/api/purchase-orders"}},
+    {"name":"Sales orders","request":{"method":"GET","url":"{{baseUrl}}/api/sales-orders"}},
+    {"name":"Invoices","request":{"method":"GET","url":"{{baseUrl}}/api/invoices"}},
+    {"name":"Finance report","request":{"method":"GET","url":"{{baseUrl}}/api/reports/summary"}}
+  ]
+}

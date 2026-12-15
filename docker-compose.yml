@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      { POSTGRES_USER: erp, POSTGRES_PASSWORD: erp, POSTGRES_DB: enterprisex }
+    ports: ["5433:5432"]
+    volumes: ["erp_data:/var/lib/postgresql/data"]
+    healthcheck:
+      {
+        test: ["CMD-SHELL", "pg_isready -U erp -d enterprisex"],
+        interval: 5s,
+        timeout: 5s,
+        retries: 10,
+      }
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  api:
+    build: { context: ., dockerfile: Dockerfile.api }
+    environment:
+      {
+        PORT: 4000,
+        DATABASE_URL: postgres://erp:erp@postgres:5432/enterprisex,
+        REDIS_URL: redis://redis:6379,
+        JWT_SECRET: local-demo-secret-change-before-use,
+        WEB_ORIGIN: http://localhost:3000,
+      }
+    ports: ["4000:4000"]
+    depends_on:
+      {
+        postgres: { condition: service_healthy },
+        redis: { condition: service_started },
+      }
+  web:
+    build: { context: ., dockerfile: Dockerfile.web }
+    environment: { NEXT_PUBLIC_API_URL: http://localhost:4000 }
+    ports: ["3000:3000"]
+    depends_on: [api]
+  finance:
+    build: ./services/finance
+    ports: ["8000:8000"]
+volumes:
+  erp_data:
